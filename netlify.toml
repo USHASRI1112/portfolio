@@ -1,6 +1,6 @@
 [build.environment]
-  # CONTACT_TO matches the public email address displayed on the contact page.
-  SECRETS_SCAN_OMIT_KEYS = "CONTACT_TO"
+  # Both values match the public email address displayed on the contact page.
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_TO,SMTP_USER"
 [build]
   functions = "netlify/functions"
 [dev]
