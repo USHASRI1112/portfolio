@@ -1,5 +1,7 @@
 import { Briefcase, Calendar } from "lucide-react";
-import { experiences } from "@/data/portfolio";
+import { Link } from "react-router-dom";
+import ExternalSiteLink from "@/components/ExternalSiteLink";
+import { experiences, getProject } from "@/data/portfolio";
 
 const Experience = () => {
   return (
@@ -30,8 +32,9 @@ const Experience = () => {
               
               <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Briefcase className="h-4 w-4" />
+                  {exp.logo ? <img src={exp.logo} alt="" className="h-5 w-5 object-contain" /> : <Briefcase className="h-4 w-4" />}
                   {exp.company}
+                  {exp.companyUrl && <ExternalSiteLink href={exp.companyUrl} name={exp.company} />}
                 </span>
                 <span className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
@@ -47,6 +50,21 @@ const Experience = () => {
                   </li>
                 ))}
               </ul>
+
+              {Boolean(exp.highlights?.length) && (
+                <ul className="mt-4 space-y-3">
+                  {exp.highlights.map(({ title, detail, projectId }) => (
+                    <li key={title} className="rounded-xl border border-border bg-card p-4">
+                      {projectId && getProject(projectId) ? (
+                        <Link className="font-medium text-portfolio-accent hover:underline" to={`/projects/${projectId}`}>
+                          {title}
+                        </Link>
+                      ) : <p className="font-medium">{title}</p>}
+                      <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

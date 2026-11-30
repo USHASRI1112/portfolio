@@ -1,0 +1,18 @@
+[
+  {
+    "id": "iitm",
+    "logo": "/issuers/iit.svg",
+    "degree": "BS in Data Science and Applications",
+    "institution": "IIT Madras",
+    "institutionUrl": "http://iitm.ac.in/",
+    "period": "2020 – 2024"
+  },
+  {
+    "id": "rgukt",
+    "logo": "/logos/rgukt-basar.svg",
+    "degree": "B.Tech in Computer Science and Engineering",
+    "institution": "Rajiv Gandhi University of Knowledge Technologies, Basar",
+    "institutionUrl": "http://rgukt.ac.in/",
+    "period": "2020 – 2024"
+  }
+]

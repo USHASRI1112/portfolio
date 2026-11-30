@@ -1,0 +1,133 @@
+{
+  "challenges": [
+    {
+      "id": "cloudtrip-seat-consistency",
+      "number": "001",
+      "title": "Preventing inconsistent seat bookings",
+      "project": "CloudTrip",
+      "projectId": "cloudtrip-flight-booking",
+      "tags": ["PostgreSQL", "Transactions", "Ruby on Rails"],
+      "status": "Resolved",
+      "draft": true,
+      "problem": "What happens when two users try to book the last seat on a flight at the same moment, or when one leg of a round-trip booking succeeds and the other fails?",
+      "whyHard": "Checking availability and saving the booking are two separate steps. In the gap between them, another request can take the same seat, so validation in application code alone can't guarantee consistency.",
+      "approach": [
+        "Identify the race condition between the availability check and the seat update.",
+        "Wrap both legs of a round-trip booking, the seat updates and the fare breakdown in a single database transaction.",
+        "Lock or atomically update the seat rows so concurrent requests can't both succeed.",
+        "Roll back the whole booking if any step fails, so seat counts never drift."
+      ],
+      "implementation": "EDIT ME: describe exactly what you built, e.g. the transaction block and how seats were locked or decremented.",
+      "code": "",
+      "result": "",
+      "learned": "Application-level validation alone cannot guarantee booking consistency. The database has to enforce it.",
+      "diagram": {
+        "lanes": ["User A", "User B"],
+        "panels": [
+          {
+            "title": "Without a transaction",
+            "tone": "bad",
+            "rows": [
+              ["Check seat 12A → free", "Check seat 12A → free"],
+              ["Book seat 12A ✓", "Book seat 12A ✓"]
+            ],
+            "outcome": "Seat 12A sold twice"
+          },
+          {
+            "title": "With a transaction + row lock",
+            "tone": "good",
+            "rows": [
+              ["Lock 12A, check → free", "Waits for the lock…"],
+              ["Book 12A ✓ · commit", "Check seat 12A → taken"],
+              ["", "Show “seat unavailable”"]
+            ],
+            "outcome": "Exactly one booking"
+          }
+        ]
+      }
+    }
+  ],
+
+  "dsa": {
+    "profileUrl": "",
+    "currentlyLearning": [],
+    "problems": [
+      {
+        "title": "Two Sum",
+        "link": "https://leetcode.com/problems/two-sum/",
+        "difficulty": "Easy",
+        "pattern": "Hash map",
+        "trick": "Store each number as you go; for every new number, look up its complement instead of searching again.",
+        "firstAttempt": "Nested loops checking every pair: O(n²).",
+        "improved": "One pass with a hash map of value → index: O(n).",
+        "time": "O(n)",
+        "space": "O(n)",
+        "recognise": "“Find two items that combine to a target” → think hash map lookup.",
+        "draft": true
+      },
+      {
+        "title": "Longest Substring Without Repeating Characters",
+        "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "difficulty": "Medium",
+        "pattern": "Sliding window",
+        "trick": "Grow the window to the right; when a character repeats, jump the left edge past its last position.",
+        "firstAttempt": "Check every substring for duplicates: O(n³).",
+        "improved": "Sliding window with a map of last-seen positions: O(n).",
+        "time": "O(n)",
+        "space": "O(min(n, alphabet))",
+        "recognise": "“Longest/shortest contiguous range with a condition” → sliding window.",
+        "draft": true
+      },
+      {
+        "title": "Binary Search",
+        "link": "https://leetcode.com/problems/binary-search/",
+        "difficulty": "Easy",
+        "pattern": "Binary search",
+        "trick": "Halve the search range each step by comparing with the middle element.",
+        "firstAttempt": "Linear scan: O(n), ignoring that the array is sorted.",
+        "improved": "Binary search with careful low/high bounds: O(log n).",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "recognise": "“Sorted input” or “find the boundary where a condition flips” → binary search.",
+        "draft": true
+      },
+      {
+        "title": "Valid Parentheses",
+        "link": "https://leetcode.com/problems/valid-parentheses/",
+        "difficulty": "Easy",
+        "pattern": "Stack",
+        "trick": "Push opening brackets; every closing bracket must match the top of the stack.",
+        "firstAttempt": "Repeatedly deleting “()” pairs from the string: O(n²).",
+        "improved": "Single pass with a stack: O(n).",
+        "time": "O(n)",
+        "space": "O(n)",
+        "recognise": "“Nested / most-recent-first matching” → stack.",
+        "draft": true
+      }
+    ]
+  },
+
+  "ai": [
+    {
+      "id": "cricket-match-predictor",
+      "title": "Cricket Match Predictor",
+      "summary": "An app that predicts cricket match outcomes using LLM integration.",
+      "status": "Built",
+      "draft": true,
+      "techStack": ["LLM API"],
+      "problem": "EDIT ME: what question does the app answer, and for whom?",
+      "pipeline": [
+        { "label": "Input", "items": ["EDIT ME: match data you collect (teams, venue, form…)"] },
+        { "label": "Prompt", "items": ["EDIT ME: how you structure the prompt"] },
+        { "label": "LLM", "items": ["EDIT ME: model / provider"] },
+        { "label": "Output", "items": ["Prediction", "EDIT ME: reasoning, confidence…"] }
+      ],
+      "howAiIsUsed": [],
+      "evaluation": "",
+      "limitations": [],
+      "learnings": [],
+      "github": "",
+      "demo": ""
+    }
+  ]
+}

@@ -1,19 +1,55 @@
-import { useState, useEffect } from "react";
-import { Mail, Phone, Github, Linkedin, Send, ArrowUpRight, Loader } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
+import { Mail, Phone, Github, Linkedin, Send, ArrowUpRight, Loader, Code2, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { contactLinks } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+import type { ContactLink } from "@/types/portfolio";
 
 const iconMap: Record<string, React.ReactNode> = {
   Mail: <Mail className="h-5 w-5" />,
   Phone: <Phone className="h-5 w-5" />,
   Github: <Github className="h-5 w-5" />,
+  Code2: <Code2 className="h-5 w-5" />,
   Linkedin: <Linkedin className="h-5 w-5" />,
 };
+
+const profileLinkIds = new Set(["github", "leetcode"]);
+const profileLinks = contactLinks.filter(({ id }) => profileLinkIds.has(id));
+const otherContactLinks = contactLinks.filter(({ id }) => !profileLinkIds.has(id));
+
+function ContactCard({ link, compact = false }: { link: ContactLink; compact?: boolean }) {
+  const isExternal = link.href.startsWith("http");
+
+  return (
+    <a
+      href={link.href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className={cn(
+        "group flex min-w-0 items-center gap-4 rounded-xl border border-border bg-card p-3 transition-all duration-300 hover:border-portfolio-accent/50 hover:shadow-md",
+        compact && "gap-2 p-2 sm:p-3",
+      )}
+    >
+      <div className={cn(
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors group-hover:bg-portfolio-accent-light group-hover:text-portfolio-accent",
+        compact && "h-8 w-8 sm:h-10 sm:w-10",
+      )}>
+        {iconMap[link.iconName] ?? <LinkIcon className="h-5 w-5" />}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium text-foreground">{link.label}</p>
+        <p className="truncate text-sm text-muted-foreground">{link.value}</p>
+      </div>
+      {!compact && (
+        <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:opacity-100" />
+      )}
+    </a>
+  );
+}
 
 const Contact = () => {
   const { toast } = useToast();
@@ -24,26 +60,20 @@ const Contact = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
 
-  // Initialize EmailJS
-  useEffect(() => {
-    emailjs.init(import.meta.env.VITE_EMAILJS_API_KEY);
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      await fetch("/.netlify/functions/sendMail", {
+      const response = await fetch("/.netlify/functions/sendMail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          to: "ushasrigudikandula456@gmail.com",
-          subject: "New message from Portfolio Contact Form",
-          message: `Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
-          from_name: formData.name,
-        }),
+        body: JSON.stringify(formData),
       });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) {
+        throw new Error(result?.error ?? "Failed to send message. Please try again.");
+      }
 
       toast({
         title: "Message sent!",
@@ -51,10 +81,9 @@ const Contact = () => {
       });
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      console.error("Email error:", error);
       toast({
         title: "Error",
-        description: "Failed to send message. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -80,33 +109,10 @@ const Contact = () => {
               Contact Information
             </h2>
             <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-1">
-              {contactLinks.map((link, index) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    link.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-3 transition-all duration-300 hover:border-portfolio-accent/50 hover:shadow-md"
-                  style={{ animationDelay: `${(index + 1) * 0.1}s` }}
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors group-hover:bg-portfolio-accent-light group-hover:text-portfolio-accent">
-                    {iconMap[link.iconName]}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground">
-                      {link.label}
-                    </p>
-                    <p className="truncate text-sm text-muted-foreground">
-                      {link.value}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:opacity-100" />
-                </a>
-              ))}
+              {otherContactLinks.map((link) => <ContactCard key={link.id} link={link} />)}
+              <div className="grid grid-cols-2 gap-3 sm:col-span-2 md:col-span-1">
+                {profileLinks.map((link) => <ContactCard key={link.id} link={link} compact />)}
+              </div>
             </div>
           </div>
 
@@ -123,6 +129,7 @@ const Contact = () => {
                   </Label>
                   <Input
                     id="name"
+                    maxLength={120}
                     value={formData.name}
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
@@ -138,6 +145,7 @@ const Contact = () => {
                   </Label>
                   <Input
                     id="email"
+                    maxLength={254}
                     type="email"
                     value={formData.email}
                     onChange={(e) =>
@@ -155,6 +163,7 @@ const Contact = () => {
                 </Label>
                 <Textarea
                   id="message"
+                  maxLength={5000}
                   value={formData.message}
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })

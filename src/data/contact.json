@@ -1,0 +1,37 @@
+[
+  {
+    "id": "email",
+    "label": "Email",
+    "value": "ushasrigudikandula456@gmail.com",
+    "href": "mailto:ushasrigudikandula456@gmail.com",
+    "iconName": "Mail"
+  },
+  {
+    "id": "phone",
+    "label": "Phone",
+    "value": "+91 6303961097",
+    "href": "tel:+916303961097",
+    "iconName": "Phone"
+  },
+  {
+    "id": "github",
+    "label": "GitHub",
+    "value": "USHASRI1112",
+    "href": "https://github.com/USHASRI1112",
+    "iconName": "Github"
+  },
+  {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "value": "usha-sri-gudikandula",
+    "href": "https://www.linkedin.com/in/usha-sri-gudikandula",
+    "iconName": "Linkedin"
+  },
+  {
+    "id": "leetcode",
+    "label": "LeetCode",
+    "value": "LeetCode profile",
+    "href": "https://leetcode.com/Usha_Sri2645",
+    "iconName": "Code2"
+  }
+]

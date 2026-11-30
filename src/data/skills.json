@@ -1,0 +1,108 @@
+[
+  {
+    "title": "AI Programming",
+    "iconName": "Workflow",
+    "skills": [
+      { "name": "SDD", "iconName": "FileText" },
+      { "name": "Openspec", "iconName": "Braces" },
+      { "name": "Speckit", "iconName": "ListChecks" },
+      { "name": "Prompt Engineering", "iconName": "MessageSquareCode" },
+      { "name": "Custom Skills", "iconName": "PackagePlus" }
+    ]
+  },
+  {
+    "title": "Languages",
+    "iconName": "Code2",
+    "skills": [
+      { "name": "JavaScript", "iconName": "javascript" },
+      { "name": "TypeScript", "iconName": "typescript" },
+      { "name": "Python", "iconName": "python" },
+      { "name": "C", "iconName": "c" }
+    ]
+  },
+  {
+    "title": "Frontend",
+    "iconName": "Monitor",
+    "skills": [
+      { "name": "HTML5", "iconName": "html5" },
+      { "name": "CSS3", "iconName": "css3" },
+      { "name": "React.js", "iconName": "react" },
+      { "name": "React Native", "iconName": "react" },
+      { "name": "Accessibility", "iconName": "Accessibility" },
+      { "name": "Figma", "iconName": "figma" }
+    ]
+  },
+  {
+    "title": "Backend",
+    "iconName": "Server",
+    "skills": [
+      { "name": "Node.js", "iconName": "nodejs" },
+      { "name": "Express.js", "iconName": "express" },
+      { "name": "Python Flask", "iconName": "flask" },
+      { "name": "Ruby on Rails", "iconName": "rails" },
+      { "name": "REST APIs", "iconName": "Cable" },
+      { "name": "Socket.io", "iconName": "socketio" }
+    ]
+  },
+  {
+    "title": "Databases",
+    "iconName": "Database",
+    "skills": [
+      { "name": "PostgreSQL", "iconName": "postgresql" },
+      { "name": "MongoDB", "iconName": "mongodb" },
+      { "name": "MySQL", "iconName": "mysql" }
+    ]
+  },
+  {
+    "title": "Mappers",
+    "iconName": "Layers3",
+    "skills": [
+      { "name": "Sequelize - ORM", "iconName": "sequelize" },
+      { "name": "Mongoose - ODM", "iconName": "mongoose" }
+    ]
+  },
+  {
+    "title": "DevOps & Cloud",
+    "iconName": "Cloud",
+    "skills": [
+      {
+        "name": "AWS",
+        "details": ["S3", "EC2", "Lambda", "App Runner", "CloudFront", "RDS"],
+        "iconName": "aws"
+      },
+      { "name": "Docker", "iconName": "docker" },
+      { "name": "CI/CD", "iconName": "Workflow" },
+      { "name": "Jenkins", "iconName": "jenkins" },
+      { "name": "GitHub Actions", "iconName": "githubactions" }
+    ]
+  },
+  {
+    "title": "Engineering Practices",
+    "iconName": "Wrench",
+    "skills": [
+      { "name": "Clean Code", "iconName": "FileCode2" },
+      { "name": "Unit Testing - TDD", "iconName": "FlaskConical" },
+      { "name": "Agile", "iconName": "Repeat2" },
+      { "name": "Code Reviews", "iconName": "ClipboardCheck" },
+      { "name": "Continuous Integration", "iconName": "GitMerge" }
+    ]
+  },
+  {
+    "title": "Version Control",
+    "iconName": "Github",
+    "skills": [
+      { "name": "Git", "iconName": "git" },
+      { "name": "GitHub", "iconName": "Github" }
+    ]
+  },
+
+  {
+    "title": "Agents & AI Tools",
+    "iconName": "Bot",
+    "skills": [
+      { "name": "Codex", "iconName": "openai" },
+      { "name": "Claude", "iconName": "claude" },
+      { "name": "Copilot", "iconName": "githubcopilot" }
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { GraduationCap, Target, Heart } from "lucide-react";
-import { personalInfo, education } from "@/data/portfolio";
+import ExternalSiteLink from "@/components/ExternalSiteLink";
+import { profile, education } from "@/data/portfolio";
 
 const About = () => {
   return (
@@ -10,28 +11,39 @@ const About = () => {
         </h1>
 
         <div className="mt-12 space-y-16">
-          {/* Objective */}
-          <div className="animate-fade-in-delay-1">
-            <div className="flex items-center gap-3">
-              <Target className="h-5 w-5 text-portfolio-accent" />
-              <h2 className="text-xl font-semibold text-foreground">Objective</h2>
-            </div>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              {personalInfo.tagline}
-            </p>
-          </div>
+          <div className={profile.photoUrl ? "grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_12rem] md:gap-12" : ""}>
+            <div className="space-y-10">
+              {/* Objective */}
+              <div className="animate-fade-in-delay-1">
+                <div className="flex items-center gap-3">
+                  <Target className="h-5 w-5 text-portfolio-accent" />
+                  <h2 className="text-xl font-semibold text-foreground">Objective</h2>
+                </div>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  {profile.tagline}
+                </p>
+              </div>
 
-          {/* Summary */}
-          <div className="animate-fade-in-delay-2">
-            <div className="flex items-center gap-3">
-              <Heart className="h-5 w-5 text-portfolio-accent" />
-              <h2 className="text-xl font-semibold text-foreground">Who I Am</h2>
+              {/* Summary */}
+              <div className="animate-fade-in-delay-2">
+                <div className="flex items-center gap-3">
+                  <Heart className="h-5 w-5 text-portfolio-accent" />
+                  <h2 className="text-xl font-semibold text-foreground">Who I Am</h2>
+                </div>
+                <div className="mt-4 space-y-4 text-muted-foreground">
+                  {profile.about.map((paragraph, i) => (
+                    <p key={i} className="leading-relaxed">{paragraph}</p>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="mt-4 space-y-4 text-muted-foreground">
-              {personalInfo.about.map((paragraph, i) => (
-                <p key={i} className="leading-relaxed">{paragraph}</p>
-              ))}
-            </div>
+            {profile.photoUrl && (
+              <img
+                src={profile.photoUrl}
+                alt={profile.name}
+                className="animate-fade-in-delay-1 aspect-square w-32 rounded-2xl object-cover md:w-full"
+              />
+            )}
           </div>
 
           {/* Education */}
@@ -46,8 +58,14 @@ const About = () => {
                   key={edu.id} 
                   className="rounded-xl border border-border bg-card p-5 transition-all hover:border-portfolio-accent/50 hover:shadow-md"
                 >
-                  <h3 className="font-medium text-foreground">{edu.degree}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{edu.institution}</p>
+                  <h3 className="flex items-center gap-2 font-medium text-foreground">
+                    {edu.logo && <img src={edu.logo} alt="" className="h-6 w-6 object-contain" />}
+                    {edu.degree}
+                  </h3>
+                  <div className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+                    <span>{edu.institution}</span>
+                    {edu.institutionUrl && <ExternalSiteLink href={edu.institutionUrl} name={edu.institution} />}
+                  </div>
                   <div className="mt-2 flex items-center justify-between text-sm text-muted-foreground">
                     <span>{edu.period}</span>
                     {edu.grade && <span className="font-medium">{edu.grade}</span>}

@@ -1,191 +1,98 @@
-import { useState } from "react";
-import { ExternalLink, Github, Briefcase, GraduationCap, ChevronDown } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { projects, type Project } from "@/data/portfolio";
+import { projectCategory, projects } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+import type { Project } from "@/types/portfolio";
 
-const ProjectCard = ({ 
-  project, 
-  isExpanded,
-  onClick,
-  index 
-}: { 
-  project: Project; 
-  isExpanded: boolean;
-  onClick: () => void;
-  index: number;
-}) => {
+const categories = [
+  { id: "professional", label: "Professional" },
+  { id: "academic", label: "Academic" },
+  { id: "freelance", label: "Independent Work" },
+] as const;
+
+const visibleTechCount = 3;
+
+function ProjectCard({ project }: { project: Project }) {
+  const detailsUrl = `/projects/${project.id}`;
+  const stack = project.techStack ?? [
+    ...new Set(project.techStackGroups?.flatMap(({ technologies }) => technologies)),
+  ];
+  const remainingTechCount = stack.length - visibleTechCount;
+
   return (
-    <article
-      className="animate-fade-in-up group border border-border rounded-2xl overflow-hidden bg-card transition-all duration-300 hover:shadow-lg hover:border-portfolio-accent/50 hover:-translate-y-1"
-      style={{ animationDelay: `${(index + 1) * 0.08}s` }}
-    >
-      <div
-        onClick={onClick}
-        className="cursor-pointer hover:bg-portfolio-accent/5 transition-all duration-300 p-0 active:scale-98"
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === "Enter" && onClick()}
-      >
-        {/* Card Header */}
-        <div className="flex flex-col gap-3 p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              {project.type === "professional" ? (
-                <Briefcase className="h-4 w-4" />
-              ) : (
-                <GraduationCap className="h-4 w-4" />
-              )}
-              <span className="text-xs font-medium uppercase tracking-wide">
-                {project.type}
-              </span>
-            </div>
-            {project.period && (
-              <span className="text-xs text-muted-foreground">{project.period}</span>
-            )}
-          </div>
-          
-          <h3 className="text-lg font-semibold leading-tight text-foreground group-hover:text-portfolio-accent transition-colors">
-            {project.title}
-          </h3>
-          
-          <p className={`text-sm text-muted-foreground ${!isExpanded ? "line-clamp-2" : ""}`}>
-            {project.shortDescription}
-          </p>
-        </div>
-
-        {/* Tech Stack */}
-        <div className="flex flex-wrap gap-1.5 px-5 pb-4">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground hover:bg-portfolio-accent/20 hover:text-portfolio-accent transition-colors duration-200 cursor-default"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {/* Footer with expand button */}
-        <div className="mt-auto border-t border-border px-5 py-3 group-hover:bg-portfolio-accent/5 transition-colors duration-300">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-muted-foreground group-hover:text-portfolio-accent transition-colors duration-300">
-              {isExpanded ? "Show less" : "View details"}
-            </span>
-            <ChevronDown 
-              className={`h-4 w-4 text-muted-foreground group-hover:text-portfolio-accent transition-all duration-300 ${isExpanded ? "rotate-180" : "group-hover:translate-y-0.5"}`}
-            />
-          </div>
-        </div>
+    <article className={cn(
+      "flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-portfolio-accent/50",
+      project.fullWidth && "gap-6 border-portfolio-accent/40 bg-gradient-to-br from-portfolio-accent-light to-card sm:p-8 md:col-span-2",
+    )}>
+      <div className="flex items-center gap-3">
+        {project.logo && (
+          <img src={project.logo} alt="" className={cn(
+            "h-10 w-10 shrink-0 object-contain",
+            project.fullWidth && "h-14 w-14",
+          )} />
+        )}
+        <h2 className={cn("text-lg font-semibold", project.fullWidth && "text-2xl tracking-tight sm:text-3xl")}>
+          <Link to={detailsUrl} className="hover:text-portfolio-accent">{project.title}</Link>
+        </h2>
+        <Button variant="ghost" size="icon" className="ml-auto shrink-0 self-start text-portfolio-accent hover:bg-transparent hover:text-foreground" asChild>
+          <Link to={detailsUrl} aria-label={`View case study for ${project.title}`}>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Button>
       </div>
-
-      {/* Expanded Details */}
-      {isExpanded && (
-        <div className="border-t border-border bg-muted/30 p-6 space-y-6">
-          {/* Full Description */}
-          <div>
-            <h4 className="mb-3 text-sm font-semibold text-foreground">About this Project</h4>
-            <ul className="space-y-2">
-              {project.fullDescription && project.fullDescription.length > 0 ? (
-                project.fullDescription.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-muted-foreground">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-portfolio-accent flex-shrink-0" />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))
-              ) : (
-                <p className="text-sm text-muted-foreground">No description available</p>
-              )}
-            </ul>
-          </div>
-
-          {/* Action Buttons */}
-          {(project.hasSourceCode || project.hasDemoAvailable) && (
-            <div className="flex flex-wrap gap-3 border-t border-border pt-4">
-              {project.hasSourceCode && project.github && (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className=" rounded-lg  gap-2 flex items-center">
-                    <Github className="h-4 w-4" />
-                    Source Code
-                  </a>
-                </Button>
-              )}
-              {project.hasDemoAvailable && project.demo && (
-                <Button size="sm" asChild className="rounded-lg">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className=" rounded-lg  gap-2 flex items-center">
-                    <ExternalLink className="h-4 w-4" />
-                    Live Demo
-                  </a>
-                </Button>
-              )}
+      <p className={cn(
+        "text-sm leading-relaxed text-muted-foreground",
+        project.fullWidth && "max-w-3xl text-base",
+      )}>{project.shortDescription}</p>
+      {project.fullWidth && Boolean(project.scaleMetrics?.length) && (
+        <dl aria-label="Project impact" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {project.scaleMetrics.map(({ label, value }) => (
+            <div key={label} className="flex flex-col-reverse gap-1 rounded-xl border border-border bg-card/80 p-3">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="text-xl font-semibold tabular-nums">{value}</dd>
             </div>
-          )}
-        </div>
+          ))}
+        </dl>
       )}
+      <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
+        {stack.slice(0, visibleTechCount).map((tech) => <li key={tech} className="skill-badge">{tech}</li>)}
+        {remainingTechCount > 0 && (
+          <li className="skill-badge">
+            <span aria-hidden="true">+{remainingTechCount}</span>
+            <span className="sr-only">{remainingTechCount} more technologies</span>
+          </li>
+        )}
+      </ul>
     </article>
   );
-};
+}
 
-const Projects = () => {
-  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
-  const [filter, setFilter] = useState<"all" | "professional" | "academic">("all");
-
-  const filteredProjects = projects.filter((project) => 
-    filter === "all" ? true : project.type === filter
-  );
-
-  const handleToggleExpand = (projectId: string) => {
-    setExpandedProjectId(expandedProjectId === projectId ? null : projectId);
-  };
+export default function Projects() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const availableCategories = categories.filter(({ id }) => id !== "freelance" || __SHOW_INDEPENDENT_WORK__);
+  const category = availableCategories.find(({ id }) => id === searchParams.get("category"))?.id ?? "professional";
+  const visibleProjects = projects.filter((project) => projectCategory(project) === category);
 
   return (
-    <section className="py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-12">
-          <h1 className="animate-fade-in text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Projects
-          </h1>
-          <p className="animate-fade-in-delay-1 mt-4 max-w-2xl text-muted-foreground">
-            A collection of professional and academic projects I've worked on, showcasing my expertise in full-stack development.
-          </p>
-
-          {/* Filter Tabs */}
-          <div className="animate-fade-in-delay-2 mt-6 flex gap-2">
-            {[
-              { key: "all", label: "All Projects" },
-              { key: "professional", label: "Professional" },
-              { key: "academic", label: "Academic" },
-            ].map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setFilter(tab.key as typeof filter)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
-                  filter === tab.key
-                    ? "bg-foreground text-background"
-                    : "bg-secondary text-secondary-foreground hover:bg-accent"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="space-y-6">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              isExpanded={expandedProjectId === project.id}
-              index={index}
-              onClick={() => handleToggleExpand(project.id)}
-            />
-          ))}
-        </div>
+    <section className="mx-auto max-w-6xl px-6 py-20">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h1>
+      <div className="mb-8 mt-6 flex flex-wrap gap-2" aria-label="Project categories" role="group">
+        {availableCategories.map(({ id, label }) => (
+          <Button
+            key={id}
+            size="sm"
+            variant={category === id ? "default" : "outline"}
+            aria-pressed={category === id}
+            onClick={() => setSearchParams(id === "professional" ? {} : { category: id }, { preventScrollReset: true })}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        {visibleProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

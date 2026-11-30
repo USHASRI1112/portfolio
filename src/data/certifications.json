@@ -1,0 +1,108 @@
+[
+  {
+    "id": "openai-technical-practitioner",
+    "title": "OpenAI Technical Practitioner",
+    "issuer": "OpenAI",
+    "group": "OpenAI",
+    "issuerLogo": "openai",
+    "date": "October 2026",
+    "description": "Gained practical knowledge of designing, routing, and validating OpenAI-powered solutions, with a focus on architecture, security, governance, and data management.",
+    "credentialUrl": "https://oaipartnernetwork.credential.net/08c4d0dd-5287-40d6-ade1-17a934eab3bc",
+    "skills": [
+      "Solution Architecture",
+      "Model Selection",
+      "Application Programming Interfaces (API)",
+      "Retrieval Design",
+      "Information Security Governance",
+      "Data Readiness"
+    ]
+  },
+  {
+    "id": "azure-dp900",
+    "title": "Microsoft Azure Data Fundamentals (DP-900)",
+    "issuer": "Microsoft",
+    "group": "Microsoft Azure",
+    "issuerLogo": "azure",
+    "date": "June 2023",
+    "description": "Demonstrated foundational understanding of core data concepts, relational and non-relational data, data analytics, and Microsoft Azure data services.",
+    "skills": [
+      "Azure data services",
+      "Relational data",
+      "Non-relational data",
+      "Data analytics"
+    ],
+    "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-in/UshaSrI-6800/DB32D35F2C8674BB?sharingId"
+  },
+  {
+    "id": "aws-ai-practitioner",
+    "title": "AWS Certified AI Practitioner AIF-C01",
+    "issuer": "Amazon Web Services",
+    "issuerLogo": "aws",
+    "date": "October 2025",
+    "description": "Demonstrated foundational understanding of AWS Cloud concepts, core services, cloud security, architecture, pricing, billing, and support.",
+    "skills": [
+      "AI and ML fundamentals",
+      "Generative AI",
+      "AWS AI services",
+      "Responsible AI"
+    ],
+    "credentialUrl": "https://www.credly.com/badges/67f0777a-f4ce-4ce2-a770-6c1cd86cff96"
+  },
+  {
+    "id": "stripe-associate",
+    "title": "Stripe Certified Associate Developer",
+    "issuer": "Stripe",
+    "issuerLogo": "stripe",
+    "date": "April 2025",
+    "description": "Covered Stripe APIs, authentication, and payment flows.",
+    "skills": ["Stripe API", "API authentication", "Payment flows"],
+    "credentialUrl": "https://stripecertifications.credential.net/7bb9917d-269a-4efa-beb9-7f89547720a6"
+  },
+  {
+    "id": "stripe-professional",
+    "title": "Stripe Certified Professional Developer",
+    "issuer": "Stripe",
+    "issuerLogo": "stripe_pro",
+    "date": "April 2025",
+    "description": "Worked on advanced payment logic and integration patterns.",
+    "skills": [
+      "Payment integrations",
+      "Advanced payment flows",
+      "Integration patterns"
+    ],
+    "credentialUrl": "https://stripecertifications.credential.net/dccc093a-8602-49a4-a3bd-1fa2e289e5b9#acc.OhAEQ2K8"
+  },
+  {
+    "id": "stripe-billing",
+    "title": "Stripe Certified Billing Developer",
+    "issuer": "Stripe",
+    "issuerLogo": "stripe_billing",
+    "date": "April 2025",
+    "description": "Focused on subscriptions, invoicing, billing lifecycles, and customer flows.",
+    "skills": ["Subscriptions", "Invoicing", "Billing lifecycles"],
+    "credentialUrl": "https://stripecertifications.credential.net/2e4b802d-7311-44d9-9643-31225eb3522e#acc.xAGJ2Bwn"
+  },
+  {
+    "id": "stripe-platform",
+    "title": "Stripe Certified Platform Coding Developer",
+    "issuer": "Stripe",
+    "issuerLogo": "stripe_billing",
+    "date": "April 2025",
+    "description": "Focused on subscriptions, invoicing, billing lifecycles, and customer flows.",
+    "skills": ["Stripe Connect", "Platform payments", "Connected accounts"],
+    "credentialUrl": "https://stripecertifications.credential.net/fbc1fe65-2c88-43cb-b428-c953eef08153#acc.KGC4qTcE"
+  },
+  {
+    "id": "iit-ml-expertise",
+    "title": "Machine Learning Techniques Expertise",
+    "issuer": "IIT Madras",
+    "issuerLogo": "iit",
+    "date": "2024",
+    "description": "Certificate demonstrating expertise in advanced machine learning techniques and methodologies.",
+    "skills": [
+      "Supervised learning",
+      "Unsupervised learning",
+      "Model evaluation"
+    ]
+  }
+]

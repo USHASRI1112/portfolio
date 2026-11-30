@@ -1,0 +1,63 @@
+{
+  "name": "Usha Sri Gudikandula",
+  "photoUrl": "/image-black-and-white.svg",
+  "title": "Software Engineer",
+  "tagline": "I engineer backend systems, integrate external services, and build the frontend experiences that bring products together.",
+  "about": [
+    "I'm a Software Engineer at Everest Engineering with a passion for Full Stack Development and AI. I specialize in creating end-to-end solutions that combine robust backend systems with intuitive, responsive frontends.",
+    "A natural self-learner, I gain deep expertise through hands-on experience and a trial-and-error approach, ensuring that I truly understand the technologies I work with. I'm highly adaptable, able to quickly grasp and implement new frameworks, languages, and tools.",
+    "My goal is to contribute as a full-stack engineer by building scalable solutions while continuously growing into a well-rounded engineer who can bridge the gap between software development and data-driven insights."
+  ],
+  "interests": [
+    "Full Stack Development",
+    "Artificial Intelligence",
+    "System Design",
+    "Clean Architecture"
+  ],
+
+  "headline": "I'm a software engineer passionate about building scalable applications, solving complex problems, and exploring emerging technologies. I enjoy turning ideas into reliable products through thoughtful engineering, continuous learning, and creativity.",
+  "primaryStack": ["TypeScript", "Node.js", "React", "PostgreSQL"],
+  "location": "Based in India",
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "IST",
+  "statusTagline": "Learning · Building · Shipping",
+  "osName": "Usha OS",
+  "resumeUrl": "/resume.pdf",
+
+  "logo": "USHA.SRI",
+  "bootLines": [
+    "Initializing developer environment...",
+    "Loading engineering workspace...",
+    "System ready."
+  ],
+
+  "widgets": [
+    {
+      "label": "THE JOURNEY",
+      "value": "2+ Years",
+      "detail": "From first feature to production"
+    },
+    {
+      "label": "THE TOOLKIT",
+      "value": "Full Stack Development",
+      "detail": "Connecting interfaces, APIs, and data"
+    },
+    {
+      "label": "THE CRAFT",
+      "value": "Building Products",
+      "detail": "Making complex workflows simpler"
+    },
+    {
+      "label": "THE FRONTIER",
+      "value": "Artificial Intelligence",
+      "detail": "Exploring AI grounded in real data"
+    }
+  ],
+  "seo": {
+    "title": "Usha Sri Gudikandula — Software Engineer",
+    "description": "Software Engineer at Everest Engineering building scalable, end-to-end solutions with TypeScript, React, Node.js and PostgreSQL."
+  },
+  "footer": {
+    "year": 2026
+  }
+}

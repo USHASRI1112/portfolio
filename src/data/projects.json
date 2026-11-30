@@ -1,0 +1,2128 @@
+[
+  {
+    "id": "canva-publish-intent",
+    "logo": "/logos/canva.svg",
+    "title": "Canva – Publish Integrations",
+    "techStack": ["Node.js", "TypeScript", "React.js", "AWS", "Canva Apps SDK"],
+    "techStackGroups": [
+      { "layer": "Frontend", "technologies": ["React", "TypeScript", "Canva App UI Kit"] },
+      { "layer": "Publishing & integrations", "technologies": ["Canva Apps SDK", "Publish Intent", "REST APIs", "OAuth"] },
+      { "layer": "Backend", "technologies": ["Node.js", "TypeScript"] },
+      { "layer": "Cloud", "technologies": ["AWS", "AWS App Runner"] },
+      { "layer": "Testing & CI", "technologies": ["Jest", "React Testing Library", "GitHub Actions"] }
+    ],
+    "shortDescription": "Integrations that connect Canva designs to social publishing and external asset libraries.",
+    "overview": "Engineered and maintained components of Canva’s Publish Intent pipeline, enabling third-party applications to integrate with Canva’s publishing ecosystem. Contributed to integration workflows, application maintenance, issue resolution, and improvements to the reliability of publishing experiences across multiple partner applications. Contributed to an ecosystem serving 524K+ monthly listing views, 321K+ installs per month, and 48K+ monthly active users**, growing at 10% month over month.",
+    "workstreams": [
+      {
+        "id": "publish-integration",
+        "title": "Canva Publish Integration",
+        "details": [
+          "Worked across the Publish Intent flow, from destination settings and media previews to account validation and publish requests.",
+          "Helped keep the active account, destination, and publish settings consistent when users switched accounts or reopened a publishing session.",
+          "Made targeted contributions across Instagram, YouTube, and LinkedIn, including saved account restoration, expired authorization handling, and account-specific publish requests."
+        ],
+        "subsections": [
+          {
+            "id": "facebook-integration",
+            "title": "Facebook Integration",
+            "details": [
+              "Built Facebook feed previews for video and multi-image posts, including playback controls and responsive collage layouts.",
+              "Improved Story and Reel previews with responsive sizing, loading states, and retry actions when media failed to load.",
+              "Implemented multi-account publishing for Facebook Pages, including account switching, saved account and Page restoration, and errors for disconnected accounts.",
+              "Updated publish request handling to resolve the selected Page’s access token at publish time and keep credentials out of saved publish settings.",
+              "Implemented AI caption generation in the publishing settings, including input validation and user feedback when generation failed.",
+              "Added regression tests for restored Page selection, invalid accounts, failed previews, and Reel publishing errors."
+            ]
+          },
+          {
+            "id": "pinterest-integration",
+            "title": "Pinterest Integration",
+            "details": [
+              "Built responsive Pin previews that size and align portrait, square, and landscape media within Canva’s preview panel.",
+              "Implemented multi-account publishing and synchronized the selected Pinterest account, board, and saved publish settings.",
+              "Implemented board creation within the publishing flow, including name validation, secret-board support, and bounded retries to refresh the board list.",
+              "Added destination-link validation and included valid destination links in video Pin publish requests.",
+              "Added alt-text validation to block publishing when the input was invalid, and made preview controls keyboard-accessible with descriptive labels.",
+              "Expanded regression coverage for saved board restoration, account filtering, board API errors, and video processing failures."
+            ]
+          },
+          {
+            "id": "apps-maintenance",
+            "title": "Apps Maintenance",
+            "details": [
+              "Investigated integration issues across the UI, Canva SDK, and provider APIs, and fixed how asset search, collection browsing, and pagination handled provider results.",
+              "Maintained sign-in flows for integrations using legacy API keys and OAuth.",
+              "Improved media handling across integrations, including PDF support, additional file formats, and video thumbnails.",
+              "Upgraded shared UI and SDK dependencies, simplified routing where possible, and added TypeScript checks to frontend CI."
+            ]
+          }
+        ]
+      }
+    ],
+    "technicalDecisions": [
+      "Carry the selected account into the publish request so the integration retrieves credentials for the intended account.",
+      "Save the Facebook Page selection and resolve its access token at publish time, keeping the token out of the persisted publish settings.",
+      "Validate a restored Page or board selection once the destination list is ready to avoid clearing valid choices while data is still loading.",
+      "Share an in-flight account refresh across callers to reduce duplicate requests and avoid competing state updates.",
+      "Let the SDK paginate Bynder collections as users browse, keeping pagination in the layer that manages the asset list."
+    ],
+    "challengesAndSolutions": [
+      "Restoring a publishing destination — A saved Facebook Page could appear invalid before the Page list loaded. I worked on deferring validation until the list was ready and added coverage for restoration.",
+      "Preventing media preview cropping — Narrow preview spaces cropped or misaligned some media. I worked on sizing previews from the container and the media dimensions.",
+      "Finding a newly created Pinterest board — Board creation and list refresh are separate requests. I worked on bounded refresh retries and error handling so the new board could be selected in the same flow.",
+      "Searching beyond Bynder’s initial results — I contributed to moving collection pagination into the SDK-managed list so additional assets could load as users browsed."
+    ],
+    "outcome": [
+      "Improved publishing reliability through account-aware settings restoration and handling for disconnected accounts and failed previews.",
+      "Improved access to assets by fixing collection search and pagination issues in maintenance integrations."
+    ],
+    "scaleImpact": [
+      "Contributed to five publishing integrations and maintained four connected apps, with a focus on debugging and stability."
+    ],
+    "scaleMetrics": [
+      { "label": "Monthly Views", "value": "524K+" },
+      { "label": "Installs / Mo", "value": "321K+" },
+      { "label": "Active Users", "value": "48K+" },
+      { "label": "MoM Growth", "value": "+10%" }
+    ],
+    "type": "professional",
+    "period": "Aug 2025 – Present",
+    "hasDemoAvailable": false,
+    "hasSourceCode": false,
+    "featured": true,
+    "fullWidth": true
+  },
+  {
+    "id": "cloudtrip-flight-booking",
+    "logo": "/logos/cloudtrip.svg",
+    "title": "CloudTrip – Flight Booking App",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Ruby on Rails",
+      "PostgreSQL",
+      "TanStack Query"
+    ],
+    "techStackGroups": [
+      {
+        "layer": "Frontend",
+        "technologies": [
+          "React 19",
+          "TypeScript 5.8",
+          "Vite 7",
+          "CSS Modules",
+          "TanStack Query 5",
+          "Browser Fetch API"
+        ]
+      },
+      {
+        "layer": "Backend",
+        "technologies": [
+          "Ruby 3.2.2",
+          "Rails 8.0.2",
+          "Active Record",
+          "Puma 6.6",
+          "Rack CORS"
+        ]
+      },
+      {
+        "layer": "Database",
+        "technologies": ["PostgreSQL", "pg adapter", "PostgreSQL 15 in CI"]
+      },
+      {
+        "layer": "Frontend testing & CI",
+        "technologies": [
+          "Vitest",
+          "React Testing Library",
+          "ESLint",
+          "GitHub Actions"
+        ]
+      },
+      {
+        "layer": "Backend testing & CI",
+        "technologies": ["RSpec", "SimpleCov", "RuboCop", "GitHub Actions"]
+      }
+    ],
+    "shortDescription": "Flight booking system with dynamic pricing and seat management.",
+    "overview": "CloudTrip is a flight search and seat reservation app. The frontend supports searching for and booking a single leg. The backend also provides an API that reserves two selected legs in one transaction.",
+    "keyFeatures": [
+      "City lookup — The backend returns distinct, sorted city names for origin and destination suggestions. Users can refresh the list from the search form.",
+      "Flight search — Search by origin, destination, departure date, passenger count, and cabin class. The backend checks the route, schedule, and seat availability.",
+      "Fare breakdown — Flight cards show the base fare, price per person, dynamic surcharge, and total fare for the group.",
+      "Single-leg booking — The frontend submits the selected flight and passenger count to POST /api/book and displays the booking result.",
+      "Two-leg booking API — POST /api/round_trip_booking validates both selected legs and rolls back the first inventory update if the second booking fails. This flow is available through the backend API."
+    ],
+    "technicalDecisions": [
+      "Separate flight templates from dated inventory. Flight and BaseFlightSeat hold reusable schedule details, base fares, and capacity. FlightSchedule and FlightScheduleSeat track a specific date and remaining seats per cabin. Search creates dated records on demand for eligible recurring flights.",
+      "Calculate fares on the backend. Separate pricing strategies calculate surcharges based on the proportion of seats sold and the time remaining before departure. The search service adds both to the base fare and calculates the group total.",
+      "Protect inventory during booking. FlightBookingService locks the seat inventory row, rechecks availability, and decrements the count. The round-trip controller wraps both updates in a database transaction. Reservations are reflected in inventory changes.",
+      "Cache the city list in the frontend. CitiesProvider shares city data through React Context, and TanStack Query treats it as fresh for 24 hours. The search form and flight cards keep interaction state locally."
+    ],
+    "type": "professional",
+    "period": "Jun 2025 – Aug 2025",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "githubRepos": [
+      {
+        "label": "Frontend",
+        "url": "https://github.com/USHASRI1112/cloudtrip-frontend/tree/1cad96ede29a57ffa6b959ab880ecfba597a2d24"
+      },
+      {
+        "label": "Backend",
+        "url": "https://github.com/USHASRI1112/cloudtrip/tree/c8fc2a4b708ede0ea9233cd96baaefd5e930fe70"
+      }
+    ],
+    "featured": true,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "traveler",
+          "label": "Traveler"
+        },
+        {
+          "id": "web",
+          "label": "React application",
+          "members": [
+            "FlightSearchForm",
+            "FlightsDisplay",
+            "FlightDisplay",
+            "CitiesProvider"
+          ]
+        },
+        {
+          "id": "api",
+          "label": "Rails JSON API",
+          "members": [
+            "GET /api/cities",
+            "POST /api/flights",
+            "POST /api/book",
+            "POST /api/round_trip_booking"
+          ]
+        },
+        {
+          "id": "services",
+          "label": "Rails validators and services",
+          "members": [
+            "AirportService",
+            "FlightSearchValidator",
+            "FlightSearchService",
+            "DynamicPricingService",
+            "FlightBookingValidator",
+            "FlightBookingService"
+          ]
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL via Active Record"
+        }
+      ],
+      "edges": [
+        {
+          "source": "traveler",
+          "target": "web",
+          "label": "Search and book a single flight"
+        },
+        {
+          "source": "web",
+          "target": "api",
+          "label": "HTTP/JSON via Fetch API"
+        },
+        {
+          "source": "api",
+          "target": "services",
+          "label": "Validate, search, price and book"
+        },
+        {
+          "source": "services",
+          "target": "db",
+          "label": "Read flight templates, create dated inventory, lock and decrement seats"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "Airport",
+          "label": "Airport",
+          "members": ["city: string", "code: string"]
+        },
+        {
+          "id": "Flight",
+          "label": "Flight",
+          "members": [
+            "flight_number: string",
+            "source_id: bigint",
+            "destination_id: bigint",
+            "departure_time: time",
+            "duration_minutes: integer",
+            "is_recurring: boolean"
+          ]
+        },
+        {
+          "id": "FlightRecurrence",
+          "label": "FlightRecurrence",
+          "members": [
+            "flight_id: bigint",
+            "days_of_week: integer[]",
+            "start_date: date",
+            "end_date: date or null"
+          ]
+        },
+        {
+          "id": "FlightSchedule",
+          "label": "FlightSchedule",
+          "members": ["flight_id: bigint", "flight_date: date"]
+        },
+        {
+          "id": "SeatClass",
+          "label": "SeatClass",
+          "members": ["name: string"]
+        },
+        {
+          "id": "BaseFlightSeat",
+          "label": "BaseFlightSeat",
+          "members": [
+            "flight_id: bigint",
+            "seat_class_id: bigint",
+            "total_seats: integer",
+            "price: decimal"
+          ]
+        },
+        {
+          "id": "FlightScheduleSeat",
+          "label": "FlightScheduleSeat",
+          "members": [
+            "flight_schedule_id: bigint",
+            "seat_class_id: bigint",
+            "available_seats: integer"
+          ]
+        },
+        {
+          "id": "FlightSearchService",
+          "label": "FlightSearchService",
+          "members": ["search_flights()"]
+        },
+        {
+          "id": "DynamicPricingService",
+          "label": "DynamicPricingService",
+          "members": ["calculate_price()"]
+        },
+        {
+          "id": "SeatBasedPricing",
+          "label": "SeatBasedPricing",
+          "members": ["calculate()"]
+        },
+        {
+          "id": "DateBasedPricing",
+          "label": "DateBasedPricing",
+          "members": ["calculate()"]
+        },
+        {
+          "id": "FlightBookingValidator",
+          "label": "FlightBookingValidator",
+          "members": ["valid?()"]
+        },
+        {
+          "id": "FlightBookingService",
+          "label": "FlightBookingService",
+          "members": ["book_flight()"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "Airport",
+          "target": "Flight",
+          "label": "departing_flights (1 → 0..*)"
+        },
+        {
+          "source": "Airport",
+          "target": "Flight",
+          "label": "arriving_flights (1 → 0..*)"
+        },
+        {
+          "source": "Flight",
+          "target": "FlightRecurrence",
+          "label": "flight_recurrence (1 → 0..1)"
+        },
+        {
+          "source": "Flight",
+          "target": "FlightSchedule",
+          "label": "flight_schedules (1 → 0..*)"
+        },
+        {
+          "source": "Flight",
+          "target": "BaseFlightSeat",
+          "label": "base_flight_seats (1 → 0..*)"
+        },
+        {
+          "source": "SeatClass",
+          "target": "BaseFlightSeat",
+          "label": "base_flight_seats (1 → 0..*)"
+        },
+        {
+          "source": "FlightSchedule",
+          "target": "FlightScheduleSeat",
+          "label": "flight_schedule_seats (1 → 0..*)"
+        },
+        {
+          "source": "SeatClass",
+          "target": "FlightScheduleSeat",
+          "label": "flight_schedule_seats (1 → 0..*)"
+        },
+        {
+          "source": "FlightSearchService",
+          "target": "FlightSchedule",
+          "label": "finds or creates dated schedule"
+        },
+        {
+          "source": "FlightSearchService",
+          "target": "FlightScheduleSeat",
+          "label": "finds or creates dated inventory"
+        },
+        {
+          "source": "FlightSearchService",
+          "target": "DynamicPricingService",
+          "label": "calculates surcharge"
+        },
+        {
+          "source": "DynamicPricingService",
+          "target": "SeatBasedPricing",
+          "label": "adds occupancy surcharge"
+        },
+        {
+          "source": "DynamicPricingService",
+          "target": "DateBasedPricing",
+          "label": "adds time-to-departure surcharge"
+        },
+        {
+          "source": "FlightBookingValidator",
+          "target": "FlightScheduleSeat",
+          "label": "checks availability"
+        },
+        {
+          "source": "FlightBookingService",
+          "target": "FlightScheduleSeat",
+          "label": "locks and decrements inventory"
+        }
+      ]
+    }
+  },
+
+  {
+    "id": "quickchat",
+    "logo": "/logos/quickchat.svg",
+    "title": "QuickChat – Real-Time Messaging App",
+    "techStackGroups": [
+      {
+        "layer": "Mobile Application",
+        "technologies": ["React Native", "React", "TypeScript"]
+      },
+      {
+        "layer": "Backend",
+        "technologies": [
+          "Node.js",
+          "TypeScript",
+          "Express.js",
+          "Socket.IO",
+          "JWT (jsonwebtoken)",
+          "bcrypt 5.1",
+          "Nodemailer 7",
+          "Firebase Admin SDK"
+        ]
+      },
+      {
+        "layer": "Database & Storage",
+        "technologies": [
+          "PostgreSQL",
+          "Sequelize",
+          "Supabase",
+          "Supabase Storage"
+        ]
+      },
+      {
+        "layer": "Push Notifications",
+        "technologies": [
+          "Firebase Cloud Messaging",
+          "React Native Firebase Messaging",
+          "Notifee",
+          "React Native Push Notification"
+        ]
+      },
+      {
+        "layer": "Testing & Code Quality",
+        "technologies": ["Jest", "Supertest", "React Native Testing Library"]
+      },
+      {
+        "layer": "CI/CD & Infrastructure",
+        "technologies": ["GitHub Actions"]
+      }
+    ],
+
+    "shortDescription": "A cross-platform messaging application with real-time communication, secure authentication and encrypted messaging.",
+    "overview": "QuickChat is a real-time messaging application built with React Native and Node.js. It supports user authentication, one-to-one messaging, end-to-end encrypted communication, unread message tracking and push notifications across mobile devices.",
+    "keyFeatures": [
+      "Authentication — User registration and login with password hashing and JWT-based authentication.",
+      "Real-time messaging — Instant message delivery using Socket.IO.",
+      "Encrypted communication — Client-side message encryption using cryptographic libraries.",
+      "Unread messages — Track unread messages and organize conversations.",
+      "User management — Update profiles, discover contacts and block users.",
+      "Push notifications — Firebase Cloud Messaging for incoming message notifications.",
+      "Chat management — Manage conversations and delete chats.",
+      "Cross-platform — Shared React Native codebase for Android and iOS."
+    ],
+    "technicalDecisions": [
+      "Used React Native to build a shared mobile application for Android and iOS.",
+      "Used Socket.IO for real-time, bidirectional communication instead of HTTP polling.",
+      "Used PostgreSQL and Sequelize for structured data persistence and database management.",
+      "Implemented JWT authentication and bcrypt password hashing for secure user authentication.",
+      "Integrated client-side encryption to protect message content.",
+      "Used Redux Toolkit for centralized application state management.",
+      "Integrated Firebase Cloud Messaging for push notifications.",
+      "Separated frontend and backend into independent repositories for maintainability."
+    ],
+    "type": "professional",
+    "period": "",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "githubRepos": [
+      {
+        "label": "Frontend",
+        "url": "https://github.com/USHASRI1112/chat"
+      },
+      {
+        "label": "Backend",
+        "url": "https://github.com/USHASRI1112/chat-backend"
+      }
+    ],
+    "featured": true,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Mobile User"
+        },
+        {
+          "id": "frontend",
+          "label": "React Native App",
+          "members": [
+            "Authentication",
+            "Chat Screens",
+            "User Profiles",
+            "Redux Toolkit",
+            "Message Encryption"
+          ]
+        },
+        {
+          "id": "backend",
+          "label": "Node.js / Express API",
+          "members": [
+            "Authentication",
+            "User Management",
+            "Chat Management",
+            "Message Handling"
+          ]
+        },
+        {
+          "id": "socket",
+          "label": "Socket.IO",
+          "members": ["Real-Time Messaging", "Connected User Communication"]
+        },
+        {
+          "id": "database",
+          "label": "PostgreSQL",
+          "members": ["Sequelize ORM", "Users", "Chats", "Messages"]
+        },
+        {
+          "id": "firebase",
+          "label": "Firebase",
+          "members": ["Push Notifications"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "user",
+          "target": "frontend",
+          "label": "Uses mobile application"
+        },
+        {
+          "source": "frontend",
+          "target": "backend",
+          "label": "HTTP API requests"
+        },
+        {
+          "source": "frontend",
+          "target": "socket",
+          "label": "Real-time connection"
+        },
+        {
+          "source": "backend",
+          "target": "database",
+          "label": "Stores and retrieves data"
+        },
+        {
+          "source": "socket",
+          "target": "backend",
+          "label": "Processes messaging events"
+        },
+        {
+          "source": "backend",
+          "target": "firebase",
+          "label": "Notification integration"
+        },
+        {
+          "source": "firebase",
+          "target": "frontend",
+          "label": "Delivers push notifications"
+        }
+      ]
+    }
+  },
+  {
+    "id": "petbuddy",
+    "logo": "/logos/petbuddy.svg",
+    "title": "PetBuddy – Pet Care Management App",
+    "techStack": [
+      "React Native",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Jest"
+    ],
+    "shortDescription": "A mobile application that helps pet owners manage pet profiles, health records, daily activities and care reminders.",
+    "overview": "PetBuddy is a cross-platform mobile application designed to simplify pet care management. It allows users to maintain pet profiles, track daily activities, manage health records, schedule reminders and discover pet-related services.",
+    "keyFeatures": [
+      "User Authentication — Secure registration and login functionality.",
+      "Pet Management — Create, view and update multiple pet profiles.",
+      "Activity Tracking — Track daily activities including feeding, walking and playtime.",
+      "Health Records — Maintain vaccination records, health notes and feeding schedules.",
+      "Reminders — Schedule reminders for medications, vaccinations and veterinary appointments.",
+      "Photo Gallery — Upload and manage pet photographs.",
+      "Emergency Contacts — Save veterinarian and pet service contact details with one-click calling.",
+      "Pet Services — Discover grooming, boarding and training services.",
+      "Training Resources — Access pet care and training tips."
+    ],
+    "type": "professional",
+    "period": "Dec 2024 – Feb 2025",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "technicalDecisions": [
+      "Used React Native to develop a shared mobile application for Android and iOS.",
+      "Separated frontend and backend into independent repositories.",
+      "Used Node.js and Express.js to build REST APIs.",
+      "Used MongoDB with Mongoose for flexible data storage and schema management.",
+      "Implemented password hashing using bcryptjs for secure authentication.",
+      "Used React Navigation for managing mobile application navigation.",
+      "Used Jest and Supertest for backend testing.",
+      "Integrated GitHub Actions for automated testing and CI workflows."
+    ],
+    "githubRepos": [
+      {
+        "label": "Frontend – React Native",
+        "url": "https://github.com/USHASRI1112/petbuddy/tree/petbuddy/version1-improvements"
+      },
+      {
+        "label": "Backend – Node.js",
+        "url": "https://github.com/USHASRI1112/petbuddy-backend/tree/petbuddy-backend-improvements"
+      }
+    ],
+    "architecture": {
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Pet Owner"
+        },
+        {
+          "id": "mobile",
+          "label": "React Native Application",
+          "members": [
+            "Authentication Screens",
+            "Pet Profiles",
+            "Activity Tracking",
+            "Health Management",
+            "Reminder Interface",
+            "Photo Gallery",
+            "Emergency Contacts"
+          ]
+        },
+        {
+          "id": "api",
+          "label": "Express REST API",
+          "members": [
+            "Authentication Routes",
+            "User Routes",
+            "Pet Routes",
+            "Activity Routes",
+            "Health Record Routes",
+            "Reminder Routes"
+          ]
+        },
+        {
+          "id": "middleware",
+          "label": "API Middleware",
+          "members": [
+            "JWT Authentication",
+            "Request Validation",
+            "Error Handling"
+          ]
+        },
+        {
+          "id": "services",
+          "label": "Backend Business Logic",
+          "members": [
+            "User Management",
+            "Pet Management",
+            "Activity Management",
+            "Health Record Management",
+            "Reminder Management"
+          ]
+        },
+        {
+          "id": "database",
+          "label": "MongoDB",
+          "members": [
+            "User Collection",
+            "Pet Collection",
+            "Activity Collection",
+            "Health Record Collection",
+            "Reminder Collection",
+            "Mongoose Schemas"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "user",
+          "target": "mobile",
+          "label": "Interacts with"
+        },
+        {
+          "source": "mobile",
+          "target": "api",
+          "label": "HTTP requests"
+        },
+        {
+          "source": "api",
+          "target": "middleware",
+          "label": "Passes requests through"
+        },
+        {
+          "source": "middleware",
+          "target": "services",
+          "label": "Authorized requests"
+        },
+        {
+          "source": "services",
+          "target": "database",
+          "label": "Mongoose queries"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "User",
+          "label": "User",
+          "members": ["name", "email", "password", "profile"]
+        },
+        {
+          "id": "Pet",
+          "label": "Pet",
+          "members": ["name", "species", "breed", "dateOfBirth", "owner"]
+        },
+        {
+          "id": "Activity",
+          "label": "Activity",
+          "members": ["type", "date", "duration", "notes", "pet"]
+        },
+        {
+          "id": "HealthRecord",
+          "label": "Health Record",
+          "members": ["recordType", "date", "description", "attachments", "pet"]
+        },
+        {
+          "id": "Reminder",
+          "label": "Reminder",
+          "members": ["title", "reminderDate", "reminderType", "status", "pet"]
+        },
+        {
+          "id": "EmergencyContact",
+          "label": "Emergency Contact",
+          "members": ["name", "phone", "relationship", "user"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "User",
+          "target": "Pet",
+          "label": "1 to many"
+        },
+        {
+          "source": "Pet",
+          "target": "Activity",
+          "label": "1 to many"
+        },
+        {
+          "source": "Pet",
+          "target": "HealthRecord",
+          "label": "1 to many"
+        },
+        {
+          "source": "Pet",
+          "target": "Reminder",
+          "label": "1 to many"
+        },
+        {
+          "source": "User",
+          "target": "EmergencyContact",
+          "label": "1 to many"
+        }
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "fingrow",
+    "logo": "/logos/fingrow.svg",
+    "title": "FinGrow – Personal Finance Tracker",
+    "techStack": [
+      "React 18",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Groq API"
+    ],
+    "techStackGroups": [
+      {
+        "layer": "Frontend",
+        "technologies": [
+          "React 18",
+          "TypeScript",
+          "React Router",
+          "CSS Modules",
+          "Create React App"
+        ]
+      },
+      {
+        "layer": "Backend",
+        "technologies": ["Node.js", "Express", "TypeScript"]
+      },
+      { "layer": "Database", "technologies": ["MongoDB", "Mongoose"] },
+      { "layer": "AI integration", "technologies": ["Groq API"] },
+      {
+        "layer": "Testing",
+        "technologies": ["Jest", "React Testing Library", "Supertest"]
+      },
+      {
+        "layer": "Local development",
+        "technologies": ["Docker", "Docker Compose"]
+      }
+    ],
+    "shortDescription": "Personal finance app for tracking income, expenses, budgets, and savings goals.",
+    "overview": "FinGrow is a full-stack personal finance app for tracking income and expenses, setting category budgets, and saving toward specific goals. Its dashboard brings balances, spending trends, and savings progress into one place so users can see where their money goes and how they’re tracking against their targets.",
+    "keyFeatures": [
+      "Account registration and sign-in",
+      "Income and expense tracking, with recent transaction history",
+      "Category budgets with spending progress",
+      "Savings goals with contribution tracking",
+      "30- and 90-day dashboard views for spending and savings trends",
+      "Financial reports covering income versus expenses, budget usage, and savings progress",
+      "Optional AI-generated budgeting and savings ideas"
+    ],
+    "technicalDecisions": [
+      "Separate frontend and API. The React frontend uses a configurable API URL to communicate with the Express backend, so each can be deployed independently.",
+      "Calculate financial summaries on the backend. The overview service computes spending trends, budget usage, and goal progress from stored records. The frontend handles displaying those results.",
+      "Update income and balances together. The income endpoint updates the entry, total income, and available balance in one MongoDB operation. Edits use a revision number to catch changes made since the entry was loaded.",
+      "Make AI suggestions optional. The Groq integration runs on demand and uses aggregate spending and progress figures to generate up to three budgeting or savings ideas."
+    ],
+    "type": "professional",
+    "period": "Sep 2024 – Nov 2024",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "githubRepos": [
+      {
+        "label": "Frontend",
+        "url": "https://github.com/USHASRI1112/fingrow/tree/fingrow-frontend-1"
+      },
+      {
+        "label": "Backend",
+        "url": "https://github.com/USHASRI1112/fingrow-backend/tree/fingrow-docker"
+      }
+    ],
+    "classDiagram": {
+      "nodes": [
+        { "id": "user", "label": "User", "members": ["create()"] },
+        {
+          "id": "transaction",
+          "label": "Transaction",
+          "members": ["doTransaction()"]
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "members": ["createBudget()", "makeTransaction()", "updateBudget()"]
+        },
+        {
+          "id": "savings",
+          "label": "Savings",
+          "members": ["createSaving()", "makeTransaction()", "updateSavings()"]
+        },
+        {
+          "id": "report",
+          "label": "Report",
+          "members": [
+            "totalIncomeAndExpenses()",
+            "budgetUsageSummary()",
+            "savingsProgress()"
+          ]
+        },
+        {
+          "id": "user-model",
+          "label": "UserModel",
+          "members": ["balance", "totalIncome", "incomeEntries[]"]
+        },
+        {
+          "id": "budget-model",
+          "label": "BudgetModel",
+          "members": ["userId", "categories[]"]
+        },
+        {
+          "id": "savings-model",
+          "label": "SavingsModel",
+          "members": ["userId", "savings[]"]
+        },
+        {
+          "id": "transaction-model",
+          "label": "TransactionModel",
+          "members": ["userId", "title", "amount", "date", "type", "on"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "user",
+          "target": "user-model",
+          "label": "Creates account"
+        },
+        {
+          "source": "transaction",
+          "target": "budget",
+          "label": "Delegates expense"
+        },
+        {
+          "source": "transaction",
+          "target": "savings",
+          "label": "Delegates contribution"
+        },
+        {
+          "source": "budget",
+          "target": "budget-model",
+          "label": "Updates category spending"
+        },
+        {
+          "source": "budget",
+          "target": "user-model",
+          "label": "Updates balance"
+        },
+        {
+          "source": "budget",
+          "target": "transaction-model",
+          "label": "Records expense"
+        },
+        {
+          "source": "savings",
+          "target": "savings-model",
+          "label": "Updates goal progress"
+        },
+        {
+          "source": "savings",
+          "target": "user-model",
+          "label": "Updates balance"
+        },
+        {
+          "source": "savings",
+          "target": "transaction-model",
+          "label": "Records contribution"
+        },
+        {
+          "source": "report",
+          "target": "user-model",
+          "label": "Reads income entries"
+        },
+        {
+          "source": "report",
+          "target": "budget-model",
+          "label": "Reads budget usage"
+        },
+        {
+          "source": "report",
+          "target": "savings-model",
+          "label": "Reads goal progress"
+        },
+        {
+          "source": "report",
+          "target": "transaction-model",
+          "label": "Reads dated activity"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hanami-ecommerce",
+    "logo": "/logos/hanami.svg",
+    "title": "Hanami Store – E-commerce Web Application",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose"
+    ],
+    "shortDescription": "An e-commerce application featuring product search, shopping cart, wishlist and discount calculations.",
+    "overview": "Hanami Store is a full-stack e-commerce web application that allows users to browse products, search items, manage wishlists and handle shopping cart operations. It includes product details, size selection, quantity management and discount calculations.",
+    "keyFeatures": [
+      "Product Search — Search and filter products based on user queries.",
+      "Product Details — View individual products, descriptions, prices and available sizes.",
+      "Shopping Cart — Add, remove and update product quantities.",
+      "Wishlist — Save favourite products for later.",
+      "Discount Calculation — Calculate discounts and display payment details in the cart.",
+      "Notifications — Toast notifications for user actions and cart updates.",
+      "Confirmation Dialogs — Confirmation alerts for important user actions."
+    ],
+    "type": "professional",
+    "period": "Jul 2024 – Aug 2024",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "technicalDecisions": [
+      "Used React and TypeScript for building reusable and type-safe UI components.",
+      "Used React Router for client-side navigation.",
+      "Used CSS Modules for component-level styling.",
+      "Built REST APIs using Node.js and Express.js.",
+      "Used MongoDB with Mongoose for product data storage and retrieval.",
+      "Used React Toastify for interactive notifications.",
+      "Separated frontend and backend responsibilities for maintainability."
+    ],
+    "githubRepos": [
+      {
+        "label": "Frontend & Backend",
+        "url": "https://github.com/ushasri2645/hanami-store/tree/hanami-store-5"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "grocery-store",
+    "logo": "/logos/grocery-store.svg",
+    "title": "Grocery Store – Asynchronous Task Processing System",
+    "techStack": [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "Redis",
+      "Celery",
+      "JWT",
+      "Gunicorn"
+    ],
+    "shortDescription": "A grocery store application demonstrating asynchronous task execution, scheduled jobs, caching and backend API development.",
+    "overview": "A full-stack grocery store application built with Flask, featuring product and order management alongside asynchronous background processing. Celery and Redis handle tasks outside the regular HTTP request lifecycle, while scheduled jobs automate recurring operations.",
+    "keyFeatures": [
+      "Product Management — Manage grocery products and inventory through REST APIs.",
+      "Order Management — Handle customer orders and related operations.",
+      "Asynchronous Processing — Execute time-consuming operations in background workers using Celery.",
+      "Scheduled Jobs — Automate recurring tasks without requiring manual execution.",
+      "Redis Integration — Use Redis as a message broker and caching backend.",
+      "Authentication — Secure APIs using JWT and Flask-Security.",
+      "Caching — Improve response performance using Flask-Caching."
+    ],
+    "type": "academic",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "technicalDecisions": [
+      "Used Celery to move time-consuming operations outside the HTTP request-response lifecycle, allowing API requests to return without waiting for background tasks to finish.",
+      "Integrated Redis as a message broker to queue tasks and communicate between the Flask application and Celery workers.",
+      "Implemented scheduled task execution to automate recurring backend operations.",
+      "Separated task producers from background workers to improve application modularity and scalability.",
+      "Used Flask-Caching with Redis to reduce repeated data retrieval and improve API performance.",
+      "Used SQLAlchemy for database abstraction and ORM-based persistence.",
+      "Implemented JWT authentication to protect backend endpoints.",
+      "Used Gunicorn as the production WSGI application server."
+    ],
+    "period": "",
+    "githubRepos": [
+      {
+        "label": "Frontend & Backend",
+        "url": "https://github.com/USHASRI1112/GROCERY_STORE_CRON_JOBS"
+      }
+    ],
+    "featured": false,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Customer"
+        },
+        {
+          "id": "frontend",
+          "label": "Frontend Application",
+          "members": ["Product Listing", "User Interface", "Order Management"]
+        },
+        {
+          "id": "api",
+          "label": "Flask REST API",
+          "members": [
+            "Request Handling",
+            "Authentication",
+            "Business Logic",
+            "Task Submission"
+          ]
+        },
+        {
+          "id": "redis",
+          "label": "Redis",
+          "members": ["Celery Message Broker", "Task Queue", "Caching"]
+        },
+        {
+          "id": "worker",
+          "label": "Celery Workers",
+          "members": ["Background Task Execution", "Scheduled Operations"]
+        },
+        {
+          "id": "database",
+          "label": "Database",
+          "members": ["SQLAlchemy", "Product Data", "Order Data"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "user",
+          "target": "frontend",
+          "label": "Uses grocery application"
+        },
+        {
+          "source": "frontend",
+          "target": "api",
+          "label": "HTTP requests"
+        },
+        {
+          "source": "api",
+          "target": "database",
+          "label": "Reads and writes application data"
+        },
+        {
+          "source": "api",
+          "target": "redis",
+          "label": "Publishes background tasks"
+        },
+        {
+          "source": "redis",
+          "target": "worker",
+          "label": "Delivers queued tasks"
+        },
+        {
+          "source": "worker",
+          "target": "database",
+          "label": "Executes background operations"
+        },
+        {
+          "source": "api",
+          "target": "redis",
+          "label": "Uses Redis caching"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "User",
+          "label": "User"
+        },
+        {
+          "id": "Product",
+          "label": "Product"
+        },
+        {
+          "id": "Order",
+          "label": "Order"
+        },
+        {
+          "id": "OrderItem",
+          "label": "Order Item"
+        },
+        {
+          "id": "CeleryTask",
+          "label": "Celery Background Task",
+          "members": ["task_id", "task_status", "execute()"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "User",
+          "target": "Order",
+          "label": "Places orders"
+        },
+        {
+          "source": "Order",
+          "target": "OrderItem",
+          "label": "Contains order items"
+        },
+        {
+          "source": "Product",
+          "target": "OrderItem",
+          "label": "Referenced by order items"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kaggle-sentiment",
+    "logo": "/logos/kaggle-sentiment.svg",
+    "title": "Movie Review Sentiment Analysis – Kaggle",
+    "techStack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost",
+      "Jupyter Notebook",
+      "Google Colab"
+    ],
+    "shortDescription": "A machine learning project that predicts movie review sentiment using text processing and classification algorithms.",
+    "overview": "A machine learning project developed for a Kaggle competition to predict sentiment from movie reviews. It involves data preprocessing, feature engineering, model training and hyperparameter tuning to build and evaluate classification models.",
+    "technicalDecisions": [
+      "Used Python and Pandas for data preprocessing and feature engineering.",
+      "Experimented with multiple classification algorithms to compare model performance.",
+      "Used Logistic Regression as a classification approach.",
+      "Explored ensemble learning using AdaBoost and XGBoost.",
+      "Applied hyperparameter tuning to improve model performance.",
+      "Used Kaggle competition scoring to evaluate the final predictions."
+    ],
+    "outcome": ["Achieved an accuracy score of 0.81482 in the competition."],
+    "type": "academic",
+    "hasDemoAvailable": false,
+    "hasSourceCode": true,
+    "keyFeatures": [
+      "Data Preprocessing — Handle missing values and prepare raw competition data.",
+      "Feature Engineering — Extract useful features from movie review data using Pandas.",
+      "Sentiment Classification — Predict review sentiment using machine learning algorithms.",
+      "Model Comparison — Experiment with Logistic Regression, AdaBoost and XGBoost.",
+      "Hyperparameter Tuning — Improve model performance through parameter optimization.",
+      "Model Evaluation — Evaluate classification performance using accuracy.",
+      "Kaggle Submission — Generate predictions and submit results to the competition."
+    ],
+    "period": "",
+    "githubRepos": [
+      {
+        "label": "Source Code & Notebooks",
+        "url": "https://github.com/USHASRI1112/KaggleCompetition"
+      }
+    ],
+    "featured": false,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "dataset",
+          "label": "Kaggle Dataset",
+          "members": ["Training Data", "Testing Data", "Movie Reviews"]
+        },
+        {
+          "id": "preprocessing",
+          "label": "Data Preprocessing",
+          "members": [
+            "Missing Value Handling",
+            "Data Cleaning",
+            "Feature Engineering"
+          ]
+        },
+        {
+          "id": "models",
+          "label": "Machine Learning Models",
+          "members": ["Logistic Regression", "AdaBoost", "XGBoost"]
+        },
+        {
+          "id": "evaluation",
+          "label": "Model Evaluation",
+          "members": ["Accuracy", "Hyperparameter Tuning", "Model Comparison"]
+        },
+        {
+          "id": "submission",
+          "label": "Kaggle Submission",
+          "members": ["Prediction Generation", "Competition Score"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "dataset",
+          "target": "preprocessing",
+          "label": "Raw movie review data"
+        },
+        {
+          "source": "preprocessing",
+          "target": "models",
+          "label": "Processed features"
+        },
+        {
+          "source": "models",
+          "target": "evaluation",
+          "label": "Model predictions"
+        },
+        {
+          "source": "evaluation",
+          "target": "submission",
+          "label": "Selected model predictions"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "Dataset",
+          "label": "Movie Review Dataset",
+          "members": ["review_text", "movie_metadata", "sentiment"]
+        },
+        {
+          "id": "Preprocessing",
+          "label": "Data Preprocessing",
+          "members": [
+            "clean_data()",
+            "handle_missing_values()",
+            "extract_features()"
+          ]
+        },
+        {
+          "id": "Model",
+          "label": "Classification Models",
+          "members": ["Logistic Regression", "AdaBoost", "XGBoost"]
+        },
+        {
+          "id": "Evaluation",
+          "label": "Model Evaluation",
+          "members": ["calculate_accuracy()", "tune_hyperparameters()"]
+        }
+      ],
+      "edges": [
+        {
+          "source": "Dataset",
+          "target": "Preprocessing",
+          "label": "Provides raw data"
+        },
+        {
+          "source": "Preprocessing",
+          "target": "Model",
+          "label": "Provides processed features"
+        },
+        {
+          "source": "Model",
+          "target": "Evaluation",
+          "label": "Evaluates predictions"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bus-train-connect",
+    "logo": "/logos/bus-train-connect.svg",
+    "title": "Bus & Train Connect",
+    "techStack": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Socket.IO"
+    ],
+    "techStackGroups": [
+      {
+        "layer": "Mobile app",
+        "technologies": [
+          "Expo",
+          "React Native",
+          "TypeScript",
+          "React Navigation",
+          "TanStack Query",
+          "Zustand"
+        ]
+      },
+      {
+        "layer": "Backend",
+        "technologies": [
+          "NestJS",
+          "TypeScript",
+          "REST APIs",
+          "Socket.IO"
+        ]
+      },
+      {
+        "layer": "Database",
+        "technologies": [
+          "PostgreSQL",
+          "TypeORM"
+        ]
+      },
+      {
+        "layer": "Cloud services",
+        "technologies": [
+          "Firebase Authentication",
+          "Firebase Cloud Messaging",
+          "AWS S3"
+        ]
+      }
+    ],
+    "shortDescription": "A mobile app for connecting passengers, chatting, and coordinating parcel deliveries on shared bus and train journeys.",
+    "overview": "Bus & Train Connect brings passengers on the same bus or train journey together. Travelers can join a journey, discover fellow passengers, chat, and coordinate parcel pickups and deliveries with other journey members.",
+    "keyFeatures": [
+      "Journey groups — Create or join a journey, discover fellow passengers, and track boarding responses.",
+      "Messaging — Use journey group chat or request a private conversation. Direct messages include delivery and read receipts.",
+      "Parcel coordination — Post requests, receive offers, select a carrier, and track pickup and delivery.",
+      "Live updates — Receive Socket.IO events when parcel records change and refresh the latest state through the API.",
+      "Delivery history — Review previous deliveries and counts for joined journeys, parcels sent, and parcels carried."
+    ],
+    "technicalDecisions": [
+      "Send lightweight parcel update events through Socket.IO and refetch the details from the permission-checked REST API.",
+      "Lock the parcel row during carrier selection to prevent concurrent requests from assigning two carriers.",
+      "Reuse the private chat between the two participants when a parcel offer is accepted."
+    ],
+    "type": "client",
+    "hasDemoAvailable": false,
+    "hasSourceCode": false,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "mobile",
+          "label": "Expo mobile app",
+          "members": [
+            "Journeys",
+            "Chat",
+            "Parcel coordination"
+          ]
+        },
+        {
+          "id": "api",
+          "label": "NestJS REST API",
+          "members": [
+            "Journey and parcel workflows",
+            "Permission checks"
+          ]
+        },
+        {
+          "id": "socket",
+          "label": "Socket.IO gateways",
+          "members": [
+            "Journey chat",
+            "Parcel update events"
+          ]
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL",
+          "members": [
+            "TypeORM",
+            "Journey, chat, parcel records"
+          ]
+        },
+        {
+          "id": "firebase",
+          "label": "Firebase",
+          "members": [
+            "Authentication",
+            "Cloud Messaging"
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "AWS S3",
+          "members": [
+            "Media and parcel photos"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "mobile",
+          "target": "api",
+          "label": "Read and update records"
+        },
+        {
+          "source": "mobile",
+          "target": "socket",
+          "label": "Connect for real-time events"
+        },
+        {
+          "source": "api",
+          "target": "db",
+          "label": "Persist records and lock parcel rows"
+        },
+        {
+          "source": "api",
+          "target": "firebase",
+          "label": "Verify identity and send notifications"
+        },
+        {
+          "source": "api",
+          "target": "s3",
+          "label": "Store and retrieve media"
+        },
+        {
+          "source": "api",
+          "target": "socket",
+          "label": "Broadcast parcel changes after commit"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "user",
+          "label": "User"
+        },
+        {
+          "id": "journey",
+          "label": "Journey",
+          "members": [
+            "transportType",
+            "journeyDate",
+            "status"
+          ]
+        },
+        {
+          "id": "member",
+          "label": "JourneyMember",
+          "members": [
+            "boardingStatus",
+            "joinedAt"
+          ]
+        },
+        {
+          "id": "group-message",
+          "label": "GroupMessage"
+        },
+        {
+          "id": "parcel-request",
+          "label": "ParcelRequest",
+          "members": [
+            "pickupLocation",
+            "dropLocation",
+            "status"
+          ]
+        },
+        {
+          "id": "parcel-acceptance",
+          "label": "ParcelAcceptance",
+          "members": [
+            "acceptanceMessage",
+            "status"
+          ]
+        },
+        {
+          "id": "private-chat",
+          "label": "PrivateChat"
+        },
+        {
+          "id": "direct-message",
+          "label": "DirectMessage",
+          "members": [
+            "sentAt",
+            "deliveredAt",
+            "readAt"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "user",
+          "target": "member",
+          "label": "Joins through membership"
+        },
+        {
+          "source": "journey",
+          "target": "member",
+          "label": "Has members"
+        },
+        {
+          "source": "journey",
+          "target": "group-message",
+          "label": "Has group messages"
+        },
+        {
+          "source": "journey",
+          "target": "parcel-request",
+          "label": "Has parcel requests"
+        },
+        {
+          "source": "parcel-request",
+          "target": "parcel-acceptance",
+          "label": "Receives carrier offers"
+        },
+        {
+          "source": "user",
+          "target": "private-chat",
+          "label": "Participates in private chats"
+        },
+        {
+          "source": "parcel-request",
+          "target": "private-chat",
+          "label": "Can use a shared chat"
+        },
+        {
+          "source": "private-chat",
+          "target": "direct-message",
+          "label": "Contains direct messages"
+        }
+      ]
+    }
+  },
+  {
+    "id": "today-cricket-prediction",
+    "logo": "/logos/today-cricket-prediction.svg",
+    "title": "Today Cricket Prediction",
+    "techStack": [
+      "React Native",
+      "TypeScript",
+      "Node.js",
+      "Firestore",
+      "Groq API",
+      "CricAPI"
+    ],
+    "techStackGroups": [
+      {
+        "layer": "Mobile app",
+        "technologies": [
+          "React Native",
+          "TypeScript",
+          "React Navigation",
+          "TanStack Query",
+          "AsyncStorage",
+          "Notifee"
+        ]
+      },
+      {
+        "layer": "Backend",
+        "technologies": [
+          "Node.js",
+          "TypeScript",
+          "Axios",
+          "REST APIs"
+        ]
+      },
+      {
+        "layer": "Data and AI",
+        "technologies": [
+          "CricAPI",
+          "Groq API"
+        ]
+      },
+      {
+        "layer": "Cloud services",
+        "technologies": [
+          "Firestore",
+          "Firebase Admin SDK",
+          "Firebase Cloud Messaging"
+        ]
+      }
+    ],
+    "shortDescription": "A cricket companion app with live scores, scorecards, squad details, and AI-generated match predictions.",
+    "overview": "Today Cricket Prediction is a React Native app for browsing upcoming, live, and completed cricket matches. It provides scorecards, squad details, and on-demand AI predictions. A Node.js backend fetches cricket data, caches predictions, and schedules push alerts.",
+    "keyFeatures": [
+      "Match discovery — Browse upcoming, live, and completed matches and explore scorecards and squads.",
+      "Live match updates — Subscribe to cached live scores and access previously loaded match data from local storage.",
+      "AI predictions — Request a predicted winner, confidence, and reasoning through the backend’s Groq integration.",
+      "Prediction caching — Reuse results by match phase and coalesce concurrent requests for the same match.",
+      "Scheduled alerts — Check match timing and activity before sending notifications that can open the relevant match."
+    ],
+    "technicalDecisions": [
+      "Cache predictions by match phase, with a shorter freshness window for live matches than for upcoming ones.",
+      "Share in-flight predictions for the same match and phase, with concurrency and rate limits on cache misses.",
+      "Use Firestore for match snapshots, live-score data, and cached predictions while running the scheduler in the Node.js service.",
+      "Apply activity and API quota checks before refreshing match data or sending alerts."
+    ],
+    "type": "client",
+    "hasDemoAvailable": false,
+    "hasSourceCode": false,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "mobile",
+          "label": "React Native app",
+          "members": [
+            "Match lists",
+            "Match center",
+            "Prediction requests"
+          ]
+        },
+        {
+          "id": "api",
+          "label": "Node.js API",
+          "members": [
+            "Match snapshots",
+            "Scorecards and squads",
+            "Prediction endpoint"
+          ]
+        },
+        {
+          "id": "scheduler",
+          "label": "Minute-based scheduler",
+          "members": [
+            "Activity gates",
+            "API quota checks",
+            "Match timing"
+          ]
+        },
+        {
+          "id": "cricapi",
+          "label": "CricAPI",
+          "members": [
+            "Fixtures",
+            "Scores",
+            "Squads"
+          ]
+        },
+        {
+          "id": "groq",
+          "label": "Groq API",
+          "members": [
+            "Match prediction"
+          ]
+        },
+        {
+          "id": "firestore",
+          "label": "Firestore",
+          "members": [
+            "Match snapshots",
+            "Live scores",
+            "Prediction cache"
+          ]
+        },
+        {
+          "id": "fcm",
+          "label": "Firebase Cloud Messaging",
+          "members": [
+            "Match alerts"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "mobile",
+          "target": "api",
+          "label": "Requests matches, details, and predictions"
+        },
+        {
+          "source": "api",
+          "target": "cricapi",
+          "label": "Fetches cricket data"
+        },
+        {
+          "source": "api",
+          "target": "groq",
+          "label": "Requests predictions on cache misses"
+        },
+        {
+          "source": "api",
+          "target": "firestore",
+          "label": "Reads and writes cached data"
+        },
+        {
+          "source": "scheduler",
+          "target": "cricapi",
+          "label": "Refreshes eligible match data"
+        },
+        {
+          "source": "scheduler",
+          "target": "firestore",
+          "label": "Updates live scores and alert state"
+        },
+        {
+          "source": "scheduler",
+          "target": "fcm",
+          "label": "Sends eligible match alerts"
+        },
+        {
+          "source": "firestore",
+          "target": "mobile",
+          "label": "Streams cached live scores"
+        },
+        {
+          "source": "fcm",
+          "target": "mobile",
+          "label": "Delivers push notifications"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "snapshot",
+          "label": "MatchesSnapshot",
+          "members": [
+            "matches",
+            "updatedAt",
+            "currentFetchedAt"
+          ]
+        },
+        {
+          "id": "match",
+          "label": "Match",
+          "members": [
+            "id",
+            "teams",
+            "status",
+            "dateTimeGMT"
+          ]
+        },
+        {
+          "id": "team-info",
+          "label": "TeamInfo",
+          "members": [
+            "name",
+            "shortname",
+            "img"
+          ]
+        },
+        {
+          "id": "inning-score",
+          "label": "InningScore",
+          "members": [
+            "inning",
+            "r",
+            "w",
+            "o"
+          ]
+        },
+        {
+          "id": "predict-request",
+          "label": "PredictRequest",
+          "members": [
+            "matchId",
+            "teamA",
+            "teamB",
+            "scoreText"
+          ]
+        },
+        {
+          "id": "prediction-response",
+          "label": "PredictionResponse",
+          "members": [
+            "winner",
+            "confidence",
+            "reason"
+          ]
+        },
+        {
+          "id": "cached-prediction",
+          "label": "CachedPrediction",
+          "members": [
+            "phase",
+            "createdAt",
+            "result"
+          ]
+        },
+        {
+          "id": "prediction-store",
+          "label": "PredictionStore",
+          "members": [
+            "get(matchId)",
+            "set(matchId, value)"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "snapshot",
+          "target": "match",
+          "label": "Contains match records"
+        },
+        {
+          "source": "match",
+          "target": "team-info",
+          "label": "Includes team details"
+        },
+        {
+          "source": "match",
+          "target": "inning-score",
+          "label": "Includes innings scores"
+        },
+        {
+          "source": "match",
+          "target": "predict-request",
+          "label": "Provides match context"
+        },
+        {
+          "source": "predict-request",
+          "target": "prediction-response",
+          "label": "Produces a prediction"
+        },
+        {
+          "source": "cached-prediction",
+          "target": "prediction-response",
+          "label": "Wraps the result"
+        },
+        {
+          "source": "prediction-store",
+          "target": "cached-prediction",
+          "label": "Persists cached predictions"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jobs-portal",
+    "logo": "/logos/jobs-portal.svg",
+    "title": "Jobs Portal – Freelance Opportunities",
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "AWS S3"
+    ],
+    "techStackGroups": [
+      {
+        "layer": "Frontend",
+        "technologies": [
+          "Next.js App Router",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Hugeicons"
+        ]
+      },
+      {
+        "layer": "Data & forms",
+        "technologies": [
+          "TanStack Query",
+          "React Hook Form",
+          "Zod",
+          "Axios"
+        ]
+      },
+      {
+        "layer": "Backend",
+        "technologies": [
+          "NestJS",
+          "TypeScript",
+          "REST APIs",
+          "Swagger",
+          "Passport JWT"
+        ]
+      },
+      {
+        "layer": "Database",
+        "technologies": [
+          "PostgreSQL",
+          "Prisma"
+        ]
+      },
+      {
+        "layer": "Document & email services",
+        "technologies": [
+          "AWS S3",
+          "AWS SDK",
+          "Nodemailer"
+        ]
+      }
+    ],
+    "shortDescription": "A freelance jobs portal for discovering opportunities, completing candidate profiles, and managing job listings and application requirements.",
+    "overview": "The Jobs Portal brings public job discovery, candidate onboarding, and administrative job management into one web application. Candidates can browse listings and manage profile information. Administrators can configure job categories, listing status, application fields, and eligibility rules.",
+    "keyFeatures": [
+      "Job discovery — Search public listings and open job detail pages.",
+      "Candidate accounts — Register, sign in, verify via email OTP, and reset passwords.",
+      "Profile management — Maintain addresses, education, social links, and professional information.",
+      "Job administration — Manage categories and listings, control listing status, and configure job-specific application fields and eligibility rules.",
+      "Candidate workspace — Provides application, agreement, timesheet, payout, and support screens.",
+      "Supporting content — Browse FAQs and view or submit testimonials."
+    ],
+    "technicalDecisions": [
+      "Separate public job discovery routes from administrative routes that create and update listings.",
+      "Model application fields and eligibility rules as separate records linked to each job so requirements can be configured per listing.",
+      "Use TanStack Query for frontend server state and React Hook Form with Zod for form validation.",
+      "Keep document metadata in PostgreSQL and use AWS S3 for file storage."
+    ],
+    "type": "client",
+    "hasDemoAvailable": false,
+    "hasSourceCode": false,
+    "architecture": {
+      "nodes": [
+        {
+          "id": "web",
+          "label": "Next.js portal",
+          "members": [
+            "Public job listings",
+            "Candidate workspace",
+            "Admin screens"
+          ]
+        },
+        {
+          "id": "api",
+          "label": "NestJS REST API",
+          "members": [
+            "Authentication",
+            "Profiles",
+            "Jobs and categories",
+            "FAQs and testimonials"
+          ]
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL",
+          "members": [
+            "Prisma",
+            "Users and roles",
+            "Jobs and requirements"
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "AWS S3",
+          "members": [
+            "Document storage"
+          ]
+        },
+        {
+          "id": "email",
+          "label": "Email service",
+          "members": [
+            "Account OTPs and password reset"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "web",
+          "target": "api",
+          "label": "Loads listings, profiles, and admin data"
+        },
+        {
+          "source": "api",
+          "target": "db",
+          "label": "Queries and stores records via Prisma"
+        },
+        {
+          "source": "api",
+          "target": "s3",
+          "label": "Stores and retrieves documents"
+        },
+        {
+          "source": "api",
+          "target": "email",
+          "label": "Sends account verification messages"
+        }
+      ]
+    },
+    "classDiagram": {
+      "nodes": [
+        {
+          "id": "category",
+          "label": "JobCategory",
+          "members": [
+            "id",
+            "slug"
+          ]
+        },
+        {
+          "id": "job",
+          "label": "Job",
+          "members": [
+            "slug",
+            "title",
+            "status"
+          ]
+        },
+        {
+          "id": "field",
+          "label": "JobApplicationField",
+          "members": [
+            "fieldType",
+            "label"
+          ]
+        },
+        {
+          "id": "rule",
+          "label": "JobEligibilityRule",
+          "members": [
+            "fieldType"
+          ]
+        },
+        {
+          "id": "user",
+          "label": "User",
+          "members": [
+            "email",
+            "status",
+            "emailVerifiedAt"
+          ]
+        },
+        {
+          "id": "session",
+          "label": "Session",
+          "members": [
+            "expiresAt",
+            "revokedAt"
+          ]
+        },
+        {
+          "id": "user-role",
+          "label": "UserRole",
+          "members": [
+            "assignedAt"
+          ]
+        },
+        {
+          "id": "role",
+          "label": "Role",
+          "members": [
+            "id"
+          ]
+        },
+        {
+          "id": "file",
+          "label": "FileObject",
+          "members": [
+            "originalName",
+            "mimeType",
+            "visibility"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "category",
+          "target": "job",
+          "label": "Contains job listings"
+        },
+        {
+          "source": "job",
+          "target": "field",
+          "label": "Defines application fields"
+        },
+        {
+          "source": "job",
+          "target": "rule",
+          "label": "Defines eligibility rules"
+        },
+        {
+          "source": "user",
+          "target": "session",
+          "label": "Has sessions"
+        },
+        {
+          "source": "user",
+          "target": "user-role",
+          "label": "Receives role assignments"
+        },
+        {
+          "source": "role",
+          "target": "user-role",
+          "label": "Is assigned through"
+        },
+        {
+          "source": "user",
+          "target": "file",
+          "label": "Uploads files"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "everest-swe",
+    "logo": "/logos/everest-engineering.svg",
+    "title": "Software Engineer",
+    "company": "Everest Engineering",
+    "companyUrl": "https://everest.engineering/",
+    "type": "Full-Time",
+    "period": "September 2024 – Present",
+    "description": [
+      "Design, build, and maintain backend services and APIs, including integrations with third-party platforms.",
+      "Turn Figma designs into product features, working with designers and engineers across time zones to clarify requirements and deliver updates.",
+      "Give and incorporate peer review feedback, with a focus on readable, maintainable code and secure implementation.",
+      "Use CI/CD workflows to build, test, and deploy applications on AWS, including AWS App Runner.",
+      "Investigate and resolve production issues to keep applications reliable."
+    ]
+  },
+  {
+    "id": "everest-intern",
+    "logo": "/logos/everest-engineering.svg",
+    "title": "Software Engineer Intern",
+    "company": "Everest Engineering",
+    "companyUrl": "https://everest.engineering/",
+    "type": "Internship",
+    "period": "February 2024 – August 2024",
+    "description": [
+      "Gained hands-on experience in software development, including designing backend systems, working with databases, writing tests, following DevOps workflows to deploy and maintain and developing frontend features for web and mobile applications.",
+      "Improved problem-solving, collaboration, and coding practices by contributing to real-world projects, learning to work effectively in a team, and delivering reliable, high-quality solutions."
+    ]
+  },
+  {
+    "id": "iiith-nlp",
+    "title": "NLP Research Intern",
+    "logo": "/logos/iiit-hyderabad.svg",
+    "company": "IIIT Hyderabad",
+    "companyUrl": "https://www.iith.ac.in/",
+    "type": "Internship",
+    "period": "March 2023 – June 2023",
+    "location": "Remote",
+    "description": [
+      "Engaged in a three-month remote internship at IIIT Hyderabad, exploring NLP by actively participating in the 'Introduction to NLP' course.",
+      "Curated the 'Human Annotated Headline Classification Dataset' for Telugu language, showcasing proficiency in data annotation and NLP tasks."
+    ]
+  }
+]
