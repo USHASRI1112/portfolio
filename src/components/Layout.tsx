@@ -1,8 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useMatch } from "react-router-dom";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLayoutEffect, useState } from "react";
-import { profile } from "@/data/portfolio";
+import { getProject, profile } from "@/data/portfolio";
+import NavigationProgress from "@/components/NavigationProgress";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -26,7 +27,11 @@ const Layout = ({ children }: LayoutProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { pathname, hash } = location;
+  const projectSlug = useMatch("/projects/:slug")?.params.slug;
+  const trackProjectScroll = Boolean(projectSlug && getProject(projectSlug));
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  const sectionIndex = navLinks.findIndex(({ path }) => isActive(path));
+  const sectionProgress = Math.max(0, sectionIndex) / (navLinks.length - 1) * 100;
 
   useLayoutEffect(() => {
     if (hash) {
@@ -124,6 +129,11 @@ const Layout = ({ children }: LayoutProps) => {
             </div>
           </div>
         )}
+        <NavigationProgress
+          key={trackProjectScroll ? pathname : "sections"}
+          sectionProgress={sectionProgress}
+          trackScroll={trackProjectScroll}
+        />
       </header>
 
       <main className="pt-16">{children}</main>

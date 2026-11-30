@@ -17,7 +17,7 @@ export default function Lab() {
   const [tab, setTab] = useState<TabId>(labChallenges.length ? "challenges" : "dsa");
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-20">
+    <div className="portfolio-enter mx-auto max-w-5xl space-y-6 px-6 py-20">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">ProblemLab</h1>
         <p className="text-sm text-muted-foreground">How I approach problems: real engineering challenges, DSA patterns and AI experiments.</p>

@@ -13,11 +13,11 @@ export default function ProjectDetail() {
   const projectsUrl = category === "professional" ? "/projects" : `/projects?category=${category}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-12">
+    <div key={project.id} className="project-enter mx-auto max-w-6xl px-6 py-12">
       <Link to={projectsUrl} className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft size={16} /> Back to projects
       </Link>
-      <ProjectCaseStudy key={project.id} project={project} />
+      <ProjectCaseStudy project={project} />
     </div>
   );
 }

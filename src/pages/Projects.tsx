@@ -75,7 +75,7 @@ export default function Projects() {
   const visibleProjects = projects.filter((project) => projectCategory(project) === category);
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section className="portfolio-enter mx-auto max-w-6xl px-6 py-20">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h1>
       <div className="mb-8 mt-6 flex flex-wrap gap-2" aria-label="Project categories" role="group">
         {availableCategories.map(({ id, label }) => (

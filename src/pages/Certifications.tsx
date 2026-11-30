@@ -3,7 +3,7 @@ import { certifications } from "@/data/portfolio";
 
 export default function Certifications() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section className="portfolio-enter mx-auto max-w-6xl px-6 py-20">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Certifications</h1>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {certifications.map((cert) => {

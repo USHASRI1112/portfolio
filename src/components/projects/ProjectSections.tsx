@@ -7,6 +7,23 @@ export default function ProjectSections({ header, sections }: { header: ReactNod
   const { hash } = useLocation();
   const [activeId, setActiveId] = useState(sections[0]?.id);
   const anchorId = useRef<string | undefined>(undefined);
+  const sectionListRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sectionList = sectionListRef.current;
+    if (!sectionList || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-revealed", "");
+        observer.unobserve(target);
+      }
+    });
+
+    sectionList.querySelectorAll("section[data-scroll-reveal]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     anchorId.current = hash.slice(1);
@@ -73,11 +90,12 @@ export default function ProjectSections({ header, sections }: { header: ReactNod
             ))}
           </ul>
         </nav>
-        <div className="min-w-0 space-y-8">
+        <div ref={sectionListRef} className="min-w-0 space-y-8">
           {sections.map(({ id, title, content }) => (
             <section
               key={id}
               id={id}
+              data-scroll-reveal
               aria-labelledby={`${id}-title`}
               className={`scroll-mt-24 space-y-3 rounded-xl border-l-2 px-4 py-2 transition-colors motion-reduce:transition-none ${
                 id === activeId ? "border-portfolio-accent" : "border-border"
